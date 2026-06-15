@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your cart — Shanaya Fashion. Review your order and call to confirm.">
+  <title>Your Cart — Shanaya Fashion</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/patterns.css">
+  <link rel="stylesheet" href="css/devmode.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body class="page-heritage-bg">
+
+  <!-- ── CUSTOM CURSOR ── -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"><span id="cursor-label"></span></div>
+  <div id="overlay-bg"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Shanaya Fashion Home">SHANAYA</a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html#collections">Collections</a></li>
+      <li><a href="index.html#campaign">Campaign</a></li>
+      <li><a href="index.html#philosophy">Our Story</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="cart.html" class="nav-icon active" aria-label="View cart" style="position:relative;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-mobile-drawer" id="nav-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <a href="index.html#collections">Collections</a>
+    <a href="index.html#campaign">Campaign</a>
+    <a href="index.html#philosophy">Our Story</a>
+    <a href="cart.html">Cart</a>
+  </div>
+
+  <!-- ============================================================
+       BREADCRUMB
+       ============================================================ -->
+  <div class="breadcrumb-bar">
+    <span class="heritage-border-top"></span>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="bc-sep">›</span>
+      <span>Your Cart</span>
+    </nav>
+    <span class="heritage-border-bottom"></span>
+  </div>
+
+  <!-- ============================================================
+       CART MAIN
+       ============================================================ -->
+  <main class="cart-main">
+
+    <div class="cart-page-header reveal">
+      <div class="section-label">Review Your Order</div>
+      <h1 class="cart-page-title">Your <em>Cart</em></h1>
+    </div>
+
+    <!-- SPLIT LAYOUT -->
+    <div class="cart-layout">
+
+      <!-- LEFT — Cart items -->
+      <div class="cart-items-col">
+
+        <!-- Empty state -->
+        <div class="cart-empty-state" id="cart-empty-state" style="display:none">
+          <div class="cart-empty-mandala" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="80" height="80" opacity="0.3">
+              <circle cx="60" cy="60" r="50" stroke="#c9a96e" stroke-width="1"/>
+              <circle cx="60" cy="60" r="30" stroke="#c9a96e" stroke-width="1"/>
+              <circle cx="60" cy="60" r="12" stroke="#c9a96e" stroke-width="1"/>
+              <ellipse cx="60" cy="30" rx="5" ry="10" stroke="#c9a96e" stroke-width="1"/>
+              <ellipse cx="60" cy="90" rx="5" ry="10" stroke="#c9a96e" stroke-width="1"/>
+              <ellipse cx="30" cy="60" rx="10" ry="5" stroke="#c9a96e" stroke-width="1"/>
+              <ellipse cx="90" cy="60" rx="10" ry="5" stroke="#c9a96e" stroke-width="1"/>
+            </svg>
+          </div>
+          <h2 class="cart-empty-title">Your cart is beautifully empty</h2>
+          <p class="cart-empty-sub">Discover our collection of handcrafted indo-western wear</p>
+          <a href="index.html#collections" class="btn-primary">
+            Explore Collection
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Cart items list -->
+        <div id="cart-items-list" role="list" aria-label="Cart items">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Continue shopping -->
+        <a href="index.html#collections" class="continue-shopping-link" id="continue-link" style="display:none">
+          ← Continue Shopping
+        </a>
+
+      </div>
+
+      <!-- RIGHT — Order summary -->
+      <aside class="cart-summary-col" aria-label="Order summary">
+
+        <div class="summary-card">
+
+          <!-- Ornamental header -->
+          <div class="summary-header">
+            <div class="pattern-divider" aria-hidden="true" style="margin-bottom:0">
+              <svg class="pattern-divider-icon" style="width:32px;height:32px" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="16" stroke="#c9a96e" stroke-width="0.8" opacity="0.6"/>
+                <circle cx="24" cy="24" r="8" stroke="#c9a96e" stroke-width="0.8" opacity="0.6"/>
+                <ellipse cx="24" cy="12" rx="3" ry="6" stroke="#c9a96e" stroke-width="0.8" opacity="0.6"/>
+                <ellipse cx="24" cy="36" rx="3" ry="6" stroke="#c9a96e" stroke-width="0.8" opacity="0.6"/>
+                <ellipse cx="12" cy="24" rx="6" ry="3" stroke="#c9a96e" stroke-width="0.8" opacity="0.6"/>
+                <ellipse cx="36" cy="24" rx="6" ry="3" stroke="#c9a96e" stroke-width="0.8" opacity="0.6"/>
+              </svg>
+            </div>
+            <h2 class="summary-title">Order Summary</h2>
+          </div>
+
+          <!-- Summary rows -->
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span class="summary-row-label">Subtotal</span>
+              <span class="summary-row-val" id="summary-subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-row-label">Delivery</span>
+              <span class="summary-row-val" id="summary-delivery">—</span>
+            </div>
+            <div class="summary-row summary-total-row">
+              <span class="summary-row-label">Total</span>
+              <span class="summary-row-val summary-total-val" id="summary-total">₹0</span>
+            </div>
+          </div>
+
+          <!-- Shipping note -->
+          <p class="summary-shipping-note" id="summary-shipping-note" data-devkey="shippingNote">
+            Free delivery above ₹2,000 across India. No online payment — confirm by call or WhatsApp.
+          </p>
+
+          <!-- ── CONFIRM ORDER CTA ── -->
+          <div class="confirm-order-section">
+            <div class="confirm-divider" aria-hidden="true">
+              <span class="confirm-divider-line"></span>
+              <span class="confirm-divider-text">Confirm Your Order</span>
+              <span class="confirm-divider-line"></span>
+            </div>
+
+            <p class="confirm-instruction" id="confirm-instruction" data-devkey="confirmMsg">
+              We don't process payments online. Simply call us and we'll take your order personally — with care.
+            </p>
+
+            <a class="btn-confirm-call" id="btn-confirm-call" href="tel:7947146084" aria-label="Call to confirm order">
+              <span class="btn-confirm-icon">📞</span>
+              <span class="btn-confirm-text">
+                <span class="btn-confirm-label">Call to Confirm Order</span>
+                <span class="btn-confirm-number" id="btn-confirm-number">+91 7947146084</span>
+              </span>
+            </a>
+
+            <a class="btn-whatsapp-order" id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Order via WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+              </svg>
+              Order via WhatsApp
+            </a>
+
+            <button class="btn-clear-cart" id="btn-clear-cart" aria-label="Clear cart">
+              Clear Cart
+            </button>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="trust-badges" style="margin-top:24px;">
+            <div class="trust-item"><span class="trust-icon">🤝</span><span>Personal service</span></div>
+            <div class="trust-item"><span class="trust-icon">↩</span><span>15-day returns</span></div>
+            <div class="trust-item"><span class="trust-icon">🚚</span><span>Free delivery ₹2k+</span></div>
+            <div class="trust-item"><span class="trust-icon">🌿</span><span>Ethically made</span></div>
+          </div>
+
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer role="contentinfo">
+    <div class="footer-pattern-band"></div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">SHANAYA FASHION</span>
+        <p class="footer-tagline">Where tradition meets modern elegance.</p>
+        <div class="footer-social">
+          <a href="tel:7947146084" class="social-link" aria-label="Phone">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </a>
+          <a href="https://wa.me/917947146084" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <nav><a href="index.html#collections">New Arrivals</a><a href="index.html#collections">Indo-Western</a></nav>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <nav style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-muted)">
+          <span>Khalpara, Siliguri</span>
+          <a href="tel:7947146084" style="color:var(--text-light);text-decoration:none">+91 7947146084</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Shanaya Fashion. All rights reserved. Made with ♥ in India.</p>
+    </div>
+  </footer>
+
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/devmode.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

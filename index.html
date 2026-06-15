@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shanaya Fashion — Where heritage meets modern elegance. Discover our curated collection of contemporary women's indo-western wear and handcrafted kurtis based in Siliguri. Contact us: 7947146084.">
+  <meta name="keywords" content="Shanaya Fashion, indo-western wear, Indian fashion, designer kurtis, ethnic fusion, Siliguri boutique, luxury ethnic wear">
+  <meta property="og:title" content="Shanaya Fashion — Premium Indo-Western Wear">
+  <meta property="og:description" content="Explore contemporary women's indo-western wear. Premium craftsmanship based in Siliguri, Khalpara.">
+  <meta property="og:type" content="website">
+  <title>Shanaya Fashion — Premium Indo-Western Wear</title>
+
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/patterns.css">
+  <link rel="stylesheet" href="css/devmode.css">
+</head>
+<body>
+
+  <!-- ── CUSTOM CURSOR ── -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring">
+    <span id="cursor-label"></span>
+  </div>
+
+  <!-- ── OVERLAY BACKDROP ── -->
+  <div id="overlay-bg"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="Shanaya Fashion Home">SHANAYA</a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#campaign">Campaign</a></li>
+      <li><a href="#philosophy">Our Story</a></li>
+      <li><a href="#newsletter">Journal</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- Hamburger — only shows on mobile -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <button class="nav-icon" id="search-btn" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+      <a href="cart.html" class="nav-icon" aria-label="View cart" style="position:relative;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="nav-mobile-drawer" id="nav-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <a href="#collections" class="nav-drawer-link">Collections</a>
+    <a href="#campaign" class="nav-drawer-link">Campaign</a>
+    <a href="#philosophy" class="nav-drawer-link">Our Story</a>
+    <a href="#newsletter" class="nav-drawer-link">Journal</a>
+    <a href="cart.html" class="nav-drawer-link">Cart</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section id="hero" aria-label="Hero banner">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-pattern-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-title-block">
+        <h1 class="hero-title" aria-label="Heritage Reimagined For Her">
+          <span class="hero-word word-1">Heritage</span>
+          <span class="hero-word word-2 hero-word-italic">Reimagined</span>
+          <span class="hero-word word-3">For Her</span>
+        </h1>
+      </div>
+
+      <div class="hero-details-block">
+        <p class="hero-eyebrow">New Collection — Summer 2025</p>
+        <p class="hero-sub">
+          Exquisite women's indo-western wear and contemporary silhouettes that carry tradition with quiet grace.
+        </p>
+        <div class="hero-ctas">
+          <a href="#collections" class="btn-primary" data-cursor="Explore">
+            Explore Collection
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#campaign" class="btn-secondary" data-cursor="View">
+            Our Campaign
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE BAND
+       ============================================================ -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Free shipping above ₹2,000<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Handcrafted with care<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Ethically made in India<span class="marquee-dot"></span></span>
+      <span class="marquee-item">New arrivals every fortnight<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Easy returns within 15 days<span class="marquee-dot"></span></span>
+      <span class="marquee-item">COD available<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Sizes XS — XXL<span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BRAND STATEMENT
+       ============================================================ -->
+  <section id="brand-statement" aria-labelledby="statement-heading">
+    <p id="statement-heading" class="statement-text reveal">
+      "Every piece in our collection is a love letter to the women who wear it — 
+      designed for those who carry tradition lightly and modernity with grace."
+    </p>
+    <span class="statement-credit reveal reveal-delay-2">— The Shanaya Fashion Studio</span>
+  </section>
+
+  <!-- ============================================================
+       COLLECTIONS / PRODUCT GRID
+       ============================================================ -->
+  <section id="collections" aria-labelledby="collections-heading">
+
+    <div class="collections-header reveal">
+      <div>
+        <div class="section-label">New Arrivals</div>
+        <h2 id="collections-heading" class="section-title">
+          The Summer<br><em>Edit</em>
+        </h2>
+      </div>
+      <a href="#collections" class="view-all-link" aria-label="View all products">View All</a>
+    </div>
+
+    <!-- EDITORIAL PRODUCT GRID -->
+    <div class="product-grid" role="list">
+
+      <!-- Card 1 — Teal Garden Bloom -->
+      <article class="product-card reveal" role="listitem" aria-label="Teal Garden Bloom kurti">
+        <div class="card-image-wrap" data-cursor="View">
+          <span class="card-badge">Bestseller</span>
+          <a href="product.html?id=0" style="display:block;width:100%;height:100%" aria-label="View Teal Garden Bloom">
+            <img class="card-img" src="images/kurti1.png" alt="Teal Garden Bloom kurti" loading="lazy" onerror="this.style.opacity='0'">
+            <img class="card-img-alt" src="images/kurti2.png" alt="Alternate view" loading="lazy" aria-hidden="true" onerror="this.style.opacity='0'">
+          </a>
+          <div class="card-overlay" aria-hidden="true">
+            <div class="card-quick-add">
+              <a href="product.html?id=0" class="btn-quick-add" data-cursor="View">View Product</a>
+              <button class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <a class="card-name" href="product.html?id=0" aria-label="Teal Garden Bloom">
+            <span class="card-name-inner">Teal Garden Bloom</span>
+          </a>
+          <div class="card-price-row">
+            <span class="card-price">₹2,999</span>
+            <span class="card-price-old">₹3,799</span>
+          </div>
+          <div class="card-material">Cotton Cambric</div>
+        </div>
+      </article>
+
+      <!-- Card 2 — Mint Shimmer Silk -->
+      <article class="product-card reveal reveal-delay-1" role="listitem" aria-label="Mint Shimmer Silk kurti">
+        <div class="card-image-wrap" data-cursor="View">
+          <span class="card-badge" style="background:var(--teal)">New</span>
+          <a href="product.html?id=1" style="display:block;width:100%;height:100%" aria-label="View Mint Shimmer Silk">
+            <img class="card-img" src="images/kurti2.png" alt="Mint Shimmer Silk kurti" loading="lazy" onerror="this.style.opacity='0'">
+            <img class="card-img-alt" src="images/kurti1.png" alt="Alternate view" loading="lazy" aria-hidden="true" onerror="this.style.opacity='0'">
+          </a>
+          <div class="card-overlay" aria-hidden="true">
+            <div class="card-quick-add">
+              <a href="product.html?id=1" class="btn-quick-add" data-cursor="View">View Product</a>
+              <button class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <a class="card-name" href="product.html?id=1">
+            <span class="card-name-inner">Mint Shimmer Silk</span>
+          </a>
+          <div class="card-price-row">
+            <span class="card-price">₹3,499</span>
+          </div>
+          <div class="card-material">Tissue Silk</div>
+        </div>
+      </article>
+
+      <!-- Card 3 — Rust Bandhani Wrap -->
+      <article class="product-card reveal reveal-delay-2" role="listitem" aria-label="Rust Bandhani Wrap dress">
+        <div class="card-image-wrap" data-cursor="View">
+          <span class="card-badge" style="background:var(--rust)">Limited</span>
+          <a href="product.html?id=2" style="display:block;width:100%;height:100%" aria-label="View Rust Bandhani Wrap">
+            <img class="card-img" src="images/kurti3.png" alt="Rust Bandhani Wrap dress" loading="lazy" onerror="this.style.opacity='0'">
+            <img class="card-img-alt" src="images/kurti5.png" alt="Alternate view" loading="lazy" aria-hidden="true" onerror="this.style.opacity='0'">
+          </a>
+          <div class="card-overlay" aria-hidden="true">
+            <div class="card-quick-add">
+              <a href="product.html?id=2" class="btn-quick-add" data-cursor="View">View Product</a>
+              <button class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <a class="card-name" href="product.html?id=2">
+            <span class="card-name-inner">Rust Bandhani Wrap</span>
+          </a>
+          <div class="card-price-row">
+            <span class="card-price">₹3,199</span>
+            <span class="card-price-old">₹3,999</span>
+          </div>
+          <div class="card-material">Georgette</div>
+        </div>
+      </article>
+
+      <!-- Card 4 — Dusty Rose Linen -->
+      <article class="product-card reveal reveal-delay-3" role="listitem" aria-label="Dusty Rose Linen kurti">
+        <div class="card-image-wrap" data-cursor="View">
+          <a href="product.html?id=3" style="display:block;width:100%;height:100%" aria-label="View Dusty Rose Linen">
+            <img class="card-img" src="images/kurti4.png" alt="Dusty Rose Linen kurti" loading="lazy" onerror="this.style.opacity='0'">
+            <img class="card-img-alt" src="images/kurti2.png" alt="Alternate view" loading="lazy" aria-hidden="true" onerror="this.style.opacity='0'">
+          </a>
+          <div class="card-overlay" aria-hidden="true">
+            <div class="card-quick-add">
+              <a href="product.html?id=3" class="btn-quick-add" data-cursor="View">View Product</a>
+              <button class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <a class="card-name" href="product.html?id=3">
+            <span class="card-name-inner">Dusty Rose Linen</span>
+          </a>
+          <div class="card-price-row">
+            <span class="card-price">₹2,799</span>
+          </div>
+          <div class="card-material">Pure Linen</div>
+        </div>
+      </article>
+
+      <!-- Card 5 — Marigold Anarkali -->
+      <article class="product-card reveal reveal-delay-4" role="listitem" aria-label="Marigold Anarkali kurti">
+        <div class="card-image-wrap" data-cursor="View">
+          <span class="card-badge" style="background:var(--marigold)">Editor's Pick</span>
+          <a href="product.html?id=4" style="display:block;width:100%;height:100%" aria-label="View Marigold Anarkali">
+            <img class="card-img" src="images/kurti5.png" alt="Marigold Anarkali kurti" loading="lazy" onerror="this.style.opacity='0'">
+            <img class="card-img-alt" src="images/kurti3.png" alt="Alternate view" loading="lazy" aria-hidden="true" onerror="this.style.opacity='0'">
+          </a>
+          <div class="card-overlay" aria-hidden="true">
+            <div class="card-quick-add">
+              <a href="product.html?id=4" class="btn-quick-add" data-cursor="View">View Product</a>
+              <button class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <a class="card-name" href="product.html?id=4">
+            <span class="card-name-inner">Marigold Anarkali</span>
+          </a>
+          <div class="card-price-row">
+            <span class="card-price">₹4,299</span>
+            <span class="card-price-old">₹4,999</span>
+          </div>
+          <div class="card-material">Rayon Chanderi</div>
+        </div>
+      </article>
+
+    </div><!-- /product-grid -->
+  </section>
+
+  <!-- ============================================================
+       FEATURE STRIP
+       ============================================================ -->
+  <div id="feature-strip" aria-label="Brand features">
+    <div class="feature-item reveal">
+      <div class="feature-icon" aria-hidden="true">🌿</div>
+      <div class="feature-title">Ethically Crafted</div>
+      <div class="feature-desc">Every piece is handmade by skilled artisans across Rajasthan and Gujarat.</div>
+    </div>
+    <div class="feature-item reveal reveal-delay-1">
+      <div class="feature-icon" aria-hidden="true">✦</div>
+      <div class="feature-title">Premium Fabrics</div>
+      <div class="feature-desc">We source only the finest cotton, silk, and linen from sustainable mills.</div>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <div class="feature-icon" aria-hidden="true">🚚</div>
+      <div class="feature-title">Free Shipping</div>
+      <div class="feature-desc">Complimentary delivery on all orders above ₹2,000 across India.</div>
+    </div>
+    <div class="feature-item reveal reveal-delay-3">
+      <div class="feature-icon" aria-hidden="true">↩</div>
+      <div class="feature-title">Easy Returns</div>
+      <div class="feature-desc">Hassle-free returns within 15 days. No questions asked.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CAMPAIGN / EDITORIAL
+       ============================================================ -->
+  <section id="campaign" aria-labelledby="campaign-heading">
+    <div class="campaign-image" aria-hidden="true">
+      <img src="images/kurti5.png" alt="Campaign image — Marigold Anarkali in golden light" onerror="this.style.opacity='0'">
+    </div>
+    <div class="campaign-overlay" aria-hidden="true"></div>
+    <div class="campaign-content">
+      <p class="campaign-eyebrow reveal">Summer Campaign 2025</p>
+      <h2 id="campaign-heading" class="campaign-title reveal reveal-delay-1">
+        Bloom<br>Without<br>Borders
+      </h2>
+      <p class="campaign-desc reveal reveal-delay-2">
+        This summer, we celebrate the unapologetically radiant woman. 
+        Dressed in hues borrowed from marigold fields and ancient block-print traditions, 
+        she moves through the world with quiet confidence.
+      </p>
+      <a href="#collections" class="btn-primary reveal reveal-delay-3" data-cursor="Explore">
+        Shop the Campaign
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PHILOSOPHY / BRAND STORY
+       ============================================================ -->
+  <section id="philosophy" aria-labelledby="philosophy-heading">
+    <div class="philosophy-image reveal" id="philosophy-media-wrap">
+      <!-- Media loaded here by dev mode or from localStorage -->
+      <div class="philosophy-media-placeholder" id="philosophy-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          <path d="M14.5 8.5L10 11V6l4.5 2.5z"/>
+        </svg>
+        <span>Upload image or video in Dev Mode</span>
+      </div>
+    </div>
+    <div class="philosophy-text">
+      <div class="section-label reveal">Our Philosophy</div>
+      <h2 id="philosophy-heading" class="section-title reveal reveal-delay-1">
+        Crafted for<br><em>the Mindful</em><br>Woman
+      </h2>
+      <p class="philosophy-body reveal reveal-delay-2">
+        Shanaya Fashion was born from a simple belief: that modern women deserve clothing that feels as 
+        beautiful as it looks. We work directly with artisan communities, use natural dyes wherever 
+        possible, and design pieces that transcend seasons. Each piece is crafted to celebrate your identity, 
+        curated in Siliguri (Khalpara).
+      </p>
+      <a href="#collections" class="btn-primary reveal reveal-delay-3" data-cursor="Explore">
+        Discover Our Story
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <div class="philosophy-stats">
+        <div class="reveal reveal-delay-4">
+          <span class="stat-number" data-count="12" data-suffix="+">12+</span>
+          <span class="stat-label">Artisan Clusters</span>
+        </div>
+        <div class="reveal reveal-delay-4">
+          <span class="stat-number" data-count="4800" data-suffix="+">4800+</span>
+          <span class="stat-label">Happy Customers</span>
+        </div>
+        <div class="reveal reveal-delay-5">
+          <span class="stat-number" data-count="100" data-suffix="%">100%</span>
+          <span class="stat-label">Natural Fabrics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SIZE GUIDE STRIP
+       ============================================================ -->
+  <div id="size-guide-strip" aria-label="Size guide">
+    <p class="size-strip-text reveal">"Not sure about your size? We'll help you find your perfect fit."</p>
+    <a href="#" class="size-strip-cta reveal reveal-delay-2" data-cursor="View">
+      Download Size Guide
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- ============================================================
+       NEWSLETTER
+       ============================================================ -->
+  <section id="newsletter" aria-labelledby="newsletter-heading">
+    <div class="section-label reveal" style="justify-content:center">The Journal</div>
+    <h2 id="newsletter-heading" class="newsletter-title reveal reveal-delay-1">
+      Stories, Style &amp; Slow Fashion
+    </h2>
+    <p class="newsletter-sub reveal reveal-delay-2">
+      Join our circle. Receive curated stories, early access to collections, and exclusive offers.
+    </p>
+    <form class="newsletter-form reveal reveal-delay-3" id="newsletter-form" novalidate aria-label="Newsletter signup">
+      <label for="nl-email" class="sr-only">Email address</label>
+      <input
+        type="email"
+        id="nl-email"
+        class="newsletter-input"
+        placeholder="Your email address"
+        required
+        autocomplete="email"
+      >
+      <button type="submit" class="newsletter-btn" aria-label="Subscribe to newsletter">Subscribe</button>
+    </form>
+    <p id="newsletter-success" class="success-msg" role="status" style="display:none">
+      ✦ &nbsp;Welcome to the circle. Watch your inbox for something beautiful.
+    </p>
+    <p class="newsletter-note reveal reveal-delay-4">No spam, ever. Unsubscribe at any time.</p>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer role="contentinfo">
+    <div class="footer-pattern-band"></div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">SHANAYA FASHION</span>
+        <p class="footer-tagline">
+          Where tradition meets modern elegance. Exquisite women's indo-western wear and 
+          handcrafted kurtis for the mindful, contemporary woman.
+        </p>
+        <div class="footer-social">
+          <a href="tel:7947146084" class="social-link" aria-label="Phone Call">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/917947146084" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <nav aria-label="Shop navigation">
+          <a href="#collections">New Arrivals</a>
+          <a href="#collections">Indo-Western Wear</a>
+          <a href="#collections">Handcrafted Kurtis</a>
+          <a href="#collections">Co-ord Sets</a>
+          <a href="#collections">Festive Edit</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <nav aria-label="Contact navigation" style="display:flex; flex-direction:column; gap:var(--space-xs); font-family:var(--font-sans); font-size:13px; color:var(--text-muted)">
+          <span>Khalpara, Siliguri</span>
+          <a href="tel:7947146084" style="color:var(--text-light); text-decoration:none">+91 7947146084</a>
+          <a href="mailto:hello@shanayafashion.com" style="color:var(--text-light); text-decoration:none">hello@shanayafashion.com</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <nav aria-label="Company navigation">
+          <a href="#philosophy">Our Story</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Shanaya Fashion. All rights reserved. Made with ♥ in India.</p>
+      <div class="footer-payments" aria-label="Payment methods accepted">
+        <span class="pay-badge">Visa</span>
+        <span class="pay-badge">Mastercard</span>
+        <span class="pay-badge">UPI</span>
+        <span class="pay-badge">COD</span>
+        <span class="pay-badge">Razorpay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       CART DRAWER
+       ============================================================ -->
+  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- Items injected by JS -->
+    </div>
+    <div class="cart-empty" aria-live="polite">
+      <div class="cart-empty-icon" aria-hidden="true">✦</div>
+      <p class="cart-empty-text">Your cart is beautifully empty</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-value" id="cart-total-value">₹0</span>
+      </div>
+      <a href="#" class="btn-checkout" data-cursor="Checkout">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       SIZE SELECTION MODAL
+       ============================================================ -->
+  <div id="size-modal" role="dialog" aria-modal="true" aria-label="Select size">
+    <div class="modal-header">
+      <h3 class="modal-title">Select Your Size</h3>
+      <button class="modal-close" data-modal-close aria-label="Close size selector">✕</button>
+    </div>
+    <div class="modal-product-info">
+      <img class="modal-img" src="images/kurti1.png" alt="Selected product">
+      <div>
+        <div class="modal-name">Product Name</div>
+        <div class="modal-price">₹0</div>
+      </div>
+    </div>
+    <div class="size-grid" id="size-grid" role="group" aria-label="Size options">
+      <!-- Sizes injected by JS -->
+    </div>
+    <button class="btn-add-to-cart" id="btn-add-to-cart" disabled aria-label="Add to cart">
+      Select a Size
+    </button>
+  </div>
+
+  <!-- ============================================================
+       TOAST NOTIFICATION
+       ============================================================ -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true">✦</span>
+    <div class="toast-text">
+      <span class="toast-name">Product</span>
+      added to your cart.
+    </div>
+  </div>
+
+  <!-- Screen-reader only helper class -->
+  <style>.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }</style>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/devmode.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

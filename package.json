@@ -1,0 +1,13 @@
+{
+  "name": "shanaya-fashion",
+  "version": "1.0.0",
+  "description": "Ultra-premium luxury women's indo-western fashion e-commerce website",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev": "npx serve . -p 3000",
+    "start": "npx serve . -p 3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}
